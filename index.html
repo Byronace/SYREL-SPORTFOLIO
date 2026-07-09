@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lady Syrel Lagarbe — Administrative &amp; Accounts Professional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #F2F1EA;
+    --paper-card: #FBFAF6;
+    --ink: #21262F;
+    --ink-soft: #3D434D;
+    --navy: #1B2A4A;
+    --brass: #A2793F;
+    --brass-soft: #C89A5C;
+    --rule: #D6D2C4;
+    --green: #3F6D52;
+    --shadow: 0 8px 24px rgba(33,38,47,0.08);
+    --ease: cubic-bezier(.16,.8,.28,1);
+    --scroll-offset: 44px;
+  }
+
+  @keyframes softRise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes softScaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  ::selection{ background: var(--brass); color: var(--paper-card); }
+
+  h1,h2,h3, .display{
+    font-family: 'Space Grotesk', sans-serif;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+  .mono{ font-family: 'IBM Plex Mono', monospace; }
+
+  a{ color: inherit; }
+
+  /* clearer keyboard navigation focus */
+  a:focus-visible,
+  button:focus-visible{
+    outline: 2px solid var(--brass);
+    outline-offset: 2px;
+  }
+
+  /* ---------- background ledger rules ---------- */
+  .paper-grain{
+    position: fixed; inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+      repeating-linear-gradient(to bottom, transparent 0 39px, var(--rule) 39px 40px);
+    opacity: 0.35;
+    mask-image: linear-gradient(to bottom, transparent, black 8%, black 92%, transparent);
+  }
+
+  /* ---------- tab rail ---------- */
+  .rail{
+    position: fixed;
+    top: 50%;
+    left: 28px;
+    transform: translateY(-50%);
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    background: var(--paper-card);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 6px;
+    box-shadow: var(--shadow);
+  }
+  .rail-indicator{
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    width: calc(100% - 12px);
+    height: 34px;
+    background: var(--navy);
+    border-radius: 6px;
+    transition: transform 0.35s var(--ease);
+    z-index: 0;
+  }
+  .rail-tab{
+    position: relative;
+    z-index: 1;
+    border: none;
+    background: transparent;
+    text-align: left;
+    padding: 8px 14px 8px 10px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--ink-soft);
+    cursor: pointer;
+    border-radius: 6px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    transition: color 0.3s var(--ease), transform 0.3s var(--ease), background 0.3s var(--ease);
+  }
+  .rail-tab.active{ color: #fff; }
+  .rail-tab span.num{ color: var(--brass); margin-right: 8px; font-weight: 600; }
+  .rail-tab.active span.num{ color: var(--brass-soft); }
+  .rail-tab:hover{ transform: translateX(2px); }
+
+  @media (max-width: 880px){
+    .rail{ display: none; }
+  }
+
+  /* ---------- mobile top bar + hamburger ---------- */
+  .mobile-topbar{
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 60;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--paper-card);
+    border-bottom: 1px solid var(--rule);
+    padding: 12px 18px;
+    box-shadow: var(--shadow);
+  }
+  .mobile-topbar-tag{
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--ink-soft);
+  }
+  .mobile-topbar-tag strong{ color: var(--navy); }
+
+  .hamburger{
+    position: relative;
+    z-index: 62;
+    width: 34px;
+    height: 34px;
+    background: transparent;
+    border: none;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .hamburger span{
+    position: absolute;
+    width: 20px;
+    height: 2px;
+    background: var(--navy);
+    border-radius: 2px;
+    transition: transform 0.35s var(--ease), opacity 0.25s var(--ease), top 0.35s var(--ease), width 0.25s var(--ease);
+  }
+  .hamburger span:nth-child(1){ top: 12px; }
+  .hamburger span:nth-child(2){ top: 17px; }
+  .hamburger span:nth-child(3){ top: 22px; }
+  .hamburger.open span:nth-child(1){ top: 17px; transform: rotate(45deg); }
+  .hamburger.open span:nth-child(2){ opacity: 0; }
+  .hamburger.open span:nth-child(3){ top: 17px; transform: rotate(-45deg); }
+
+  .mobile-menu-backdrop{
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    background: rgba(33,38,47,0.18);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s var(--ease);
+  }
+  .mobile-menu-backdrop.open{ opacity: 1; pointer-events: auto; }
+
+  .mobile-menu{
+    position: fixed;
+    top: 58px; left: 0; right: 0;
+    z-index: 58;
+    background: var(--paper-card);
+    border-bottom: 1px solid var(--rule);
+    box-shadow: var(--shadow);
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.4s var(--ease), opacity 0.35s var(--ease);
+    opacity: 0;
+  }
+  .mobile-menu.open{ grid-template-rows: 1fr; opacity: 1; }
+  .mobile-menu-inner{ overflow: hidden; min-height: 0; }
+
+  .mobile-menu-item{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    border: none;
+    border-bottom: 1px solid var(--rule);
+    background: transparent;
+    padding: 15px 20px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    color: var(--ink);
+    cursor: pointer;
+    transition: background 0.3s var(--ease), color 0.3s var(--ease), padding-left 0.3s var(--ease), transform 0.3s var(--ease);
+  }
+  .mobile-menu-item .num{ color: var(--brass); font-weight: 600; }
+  .mobile-menu-item.active{ background: var(--navy); color: #fff; }
+  .mobile-menu-item.active .num{ color: var(--brass-soft); }
+  .mobile-menu-item:hover{ padding-left: 24px; transform: translateX(2px); }
+
+  @media (max-width: 880px){
+    .mobile-topbar{ display: flex; }
+  }
+
+  /* ---------- layout shell ---------- */
+  .sheet{
+    position: relative;
+    z-index: 1;
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 120px 32px 60px;
+  }
+  @media (max-width: 880px){
+    .sheet{ padding: 86px 20px 60px; }
+  }
+  @media (max-width: 420px){
+    .sheet{ padding: 76px 16px 50px; }
+  }
+
+  section{
+    margin-bottom: 128px;
+    scroll-margin-top: var(--scroll-offset);
+  }
+  section:last-of-type{ margin-bottom: 60px; }
+  @media (max-width: 620px){
+    section{ margin-bottom: 88px; }
+  }
+
+  .eyebrow{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    color: var(--brass);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .eyebrow::after{
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  /* ---------- reveal-on-scroll ---------- */
+  .reveal{
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.75s var(--ease), transform 0.75s var(--ease);
+    will-change: opacity, transform;
+  }
+  .reveal.in-view{ opacity: 1; transform: translateY(0); animation: softRise 0.75s var(--ease) both; }
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ opacity: 1; transform: none; transition: none; animation: none; }
+  }
+
+  /* ---------- profile photo ---------- */
+  .hero-top{
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+  }
+  .photo-frame{
+    position: relative;
+    flex-shrink: 0;
+    width: 128px;
+    height: 158px;
+    background: var(--paper-card);
+    border: 1px solid var(--rule);
+    padding: 6px;
+    box-shadow: var(--shadow);
+    transform: rotate(-3deg);
+    transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease);
+  }
+  .photo-frame:hover{ transform: rotate(0deg) translateY(-2px); box-shadow: 0 12px 28px rgba(33,38,47,0.12); }
+  .photo-frame img,
+  .photo-placeholder{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .photo-placeholder{
+    background: var(--navy);
+    color: var(--paper-card);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .photo-clip{
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-2deg);
+    width: 34px;
+    height: 20px;
+    border: 2.5px solid var(--brass-soft);
+    border-bottom: none;
+    border-radius: 6px 6px 0 0;
+    opacity: 0.85;
+  }
+  .hero-text-block{ min-width: 0; flex: 1; }
+
+  @media (max-width: 560px){
+    .hero-top{
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 16px;
+    }
+    .photo-frame{ transform: rotate(-2deg); }
+    .hero-summary{ margin-left: auto; margin-right: auto; }
+  }
+
+  /* ---------- hero ---------- */
+  .hero-doc-head{
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-soft);
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 14px;
+    margin-bottom: 36px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .hero-doc-head .tag-open{ color: var(--green); font-weight: 600; }
+
+  @media (max-width: 560px){
+    .hero-doc-head{
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      font-size: 11px;
+      margin-bottom: 26px;
+    }
+  }
+
+  .hero-name{
+    font-size: clamp(40px, 7vw, 68px);
+    font-weight: 600;
+    line-height: 1.02;
+    animation: softRise 0.8s var(--ease) both;
+  }
+  .hero-role{
+    margin-top: 14px;
+    font-size: clamp(17px, 2.4vw, 21px);
+    color: var(--navy);
+    font-weight: 500;
+    animation: softRise 0.8s var(--ease) 0.08s both;
+  }
+  .hero-summary{
+    margin-top: 22px;
+    max-width: 620px;
+    font-size: 16.5px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+    animation: softRise 0.8s var(--ease) 0.16s both;
+  }
+
+  .hero-bottom{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 48px;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .stat-row{ display: flex; gap: 40px; flex-wrap: wrap; }
+  .stat{ min-width: 90px; }
+  .stat .num{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 30px;
+    font-weight: 600;
+    color: var(--navy);
+    transition: transform 0.35s var(--ease), color 0.35s var(--ease);
+  }
+  .stat .label{
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--ink-soft);
+    max-width: 120px;
+    line-height: 1.3;
+  }
+  .stat:hover .num{ transform: translateY(-2px); color: var(--brass); }
+
+  @media (max-width: 560px){
+    .hero-name{
+      font-size: clamp(34px, 11vw, 48px);
+      line-height: 1.04;
+    }
+    .hero-role{ font-size: 16px; }
+    .hero-summary{
+      font-size: 15px;
+      line-height: 1.72;
+      max-width: 100%;
+    }
+    .hero-bottom{
+      flex-direction: column;
+      align-items: flex-start;
+      margin-top: 36px;
+      gap: 28px;
+    }
+    .stat-row{ gap: 24px; width: 100%; }
+    .stat{ min-width: 76px; }
+    .stat .num{ font-size: 24px; }
+  }
+  @media (max-width: 380px){
+    :root{ --scroll-offset: 84px; }
+    .stat-row{ gap: 18px; }
+    .stat .num{ font-size: 21px; }
+    .stat .label{ font-size: 11px; max-width: 100px; }
+  }
+
+  /* ---------- stamp ---------- */
+  .stamp{
+    width: 104px; height: 104px;
+    border-radius: 50%;
+    border: 2.5px solid var(--brass);
+    color: var(--brass);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.4;
+    font-weight: 600;
+    flex-shrink: 0;
+    transform: rotate(-14deg) scale(0.4);
+    opacity: 0;
+    transition: transform 0.7s cubic-bezier(.34,1.56,.64,1), opacity 0.5s ease;
+    position: relative;
+    transition: transform 0.5s var(--ease), opacity 0.5s var(--ease), border-color 0.5s var(--ease), color 0.5s var(--ease);
+  }
+  .stamp::before{
+    content:'';
+    position:absolute; inset: 8px;
+    border: 1px solid var(--brass);
+    border-radius: 50%;
+    opacity: 0.6;
+  }
+  .stamp.in-view{ transform: rotate(-14deg) scale(1); opacity: 0.9; }
+
+  @media (max-width: 560px){
+    .stamp{ width: 86px; height: 86px; font-size: 9px; }
+  }
+
+  /* ---------- profile ---------- */
+  .profile-text{
+    font-size: 17.5px;
+    line-height: 1.8;
+    color: var(--ink);
+    max-width: 640px;
+  }
+  .profile-text strong{ color: var(--navy); font-weight: 600; }
+
+  /* ---------- experience ---------- */
+  .entry{
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 24px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--rule);
+    position: relative;
+    transition: transform 0.35s var(--ease), background 0.35s var(--ease);
+  }
+  .entry:first-of-type{ border-top: 1px solid var(--rule); }
+  .entry:hover{ transform: translateY(-2px); }
+
+  .entry-date{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--ink);
+    padding-top: 4px;
+    font-weight: 500;
+  }
+  .entry-role{
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .entry-company{
+    font-size: 13.5px;
+    color: var(--brass);
+    margin-top: 3px;
+    font-weight: 500;
+  }
+  .entry-list{
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .entry-list li{
+    position: relative;
+    padding-left: 20px;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .entry-list li::before{
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--rule);
+  }
+
+  .check-stamp{
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--green);
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    flex-shrink: 0;
+    transform: scale(0) rotate(-40deg);
+    transition: transform 0.5s cubic-bezier(.34,1.56,.64,1);
+  }
+  .entry.in-view .check-stamp{ transform: scale(1) rotate(0deg); }
+
+  @media (max-width: 620px){
+    .entry{ grid-template-columns: 1fr; gap: 6px; padding: 22px 0; }
+    .entry-role{ font-size: 16.5px; }
+  }
+  @media (max-width: 380px){
+    .entry-list li{ font-size: 13.5px; }
+  }
+
+  /* ---------- skills ---------- */
+  .skills-grid{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px 24px;
+  }
+  @media (max-width: 620px){ .skills-grid{ grid-template-columns: 1fr; } }
+
+  .skill-row{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 4px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .skill-box{
+    width: 18px; height: 18px;
+    border: 1.5px solid var(--navy);
+    border-radius: 3px;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .skill-box::after{
+    content: '';
+    position: absolute;
+    left: 5px; top: 1px;
+    width: 5px; height: 9px;
+    border-right: 2px solid var(--navy);
+    border-bottom: 2px solid var(--navy);
+    transform: rotate(45deg) scale(0);
+    transition: transform 0.35s var(--ease);
+  }
+  .skill-row.in-view .skill-box::after{ transform: rotate(45deg) scale(1); }
+  .skill-name{ font-size: 14.5px; font-weight: 500; }
+
+  /* ---------- education / languages ---------- */
+  .two-col{
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 32px;
+  }
+  @media (max-width: 700px){ .two-col{ grid-template-columns: 1fr; } }
+
+  .card{
+    background: var(--paper-card);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 24px 26px;
+    box-shadow: var(--shadow);
+    transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s var(--ease);
+  }
+  .card:hover{
+    transform: translateY(-3px);
+    border-color: rgba(27,42,74,0.2);
+    box-shadow: 0 14px 30px rgba(33,38,47,0.12);
+  }
+  @media (max-width: 420px){
+    .card{ padding: 18px 18px; }
+    .ref-card{ padding: 16px 18px; }
+  }
+  .card h3{ font-size: 17px; margin-bottom: 6px; }
+  .card .sub{ font-size: 13.5px; color: var(--brass); font-weight: 500; }
+  .card .meta{ font-size: 13px; color: var(--ink); margin-top: 10px; font-family: 'IBM Plex Mono', monospace; }
+
+  .lang-tags{ display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+  .lang-tag{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    padding: 6px 12px;
+    border: 1px solid var(--navy);
+    border-radius: 20px;
+    color: var(--navy);
+  }
+
+  /* ---------- references ---------- */
+  .ref-grid{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  @media (max-width: 700px){ .ref-grid{ grid-template-columns: 1fr; } }
+
+  .ref-card{
+    background: var(--paper-card);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 20px 22px;
+    transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+  }
+  .ref-card:hover{
+    transform: translateY(-5px) rotate(-0.4deg);
+    box-shadow: 0 16px 32px rgba(33,38,47,0.12);
+  }
+  .ref-card h3{ font-size: 15.5px; }
+  .ref-card .role{ font-size: 12.5px; color: var(--brass); margin-top: 3px; }
+  .ref-card .org{ font-size: 12.5px; color: var(--ink-soft); margin-top: 2px; }
+  .ref-note{
+    margin-top: 18px;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+
+  /* ---------- contact / footer ---------- */
+  .contact-wrap{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  @media (max-width: 560px){
+    .contact-wrap{ flex-direction: column-reverse; align-items: flex-start; gap: 26px; }
+  }
+  .contact-links{ display: flex; flex-direction: column; gap: 10px; }
+  .contact-link{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 14.5px;
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 2px;
+    width: fit-content;
+    transition: border-color 0.3s var(--ease), color 0.3s var(--ease), transform 0.3s var(--ease);
+  }
+  .contact-link:hover{ border-color: var(--brass); color: var(--brass); transform: translateX(2px); }
+
+  footer{
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-soft);
+    padding: 30px 0 10px;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+</style>
+</head>
+<body>
+
+<div class="paper-grain"></div>
+
+<nav class="rail" id="rail">
+  <div class="rail-indicator" id="railIndicator"></div>
+  <button class="rail-tab active" data-target="hero"><span class="num">01</span>PROFILE</button>
+  <button class="rail-tab" data-target="experience"><span class="num">02</span>EXPERIENCE</button>
+  <button class="rail-tab" data-target="skills"><span class="num">03</span>SKILLS</button>
+  <button class="rail-tab" data-target="education"><span class="num">04</span>EDUCATION</button>
+  <button class="rail-tab" data-target="references"><span class="num">05</span>REFERENCES</button>
+  <button class="rail-tab" data-target="contact"><span class="num">06</span>CONTACT</button>
+</nav>
+
+<div class="mobile-topbar">
+  <div class="mobile-topbar-tag mono">FILE — <strong>LSL–2026</strong></div>
+  <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</div>
+
+<div class="mobile-menu-backdrop" id="mobileMenuBackdrop"></div>
+
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu-inner">
+    <button class="mobile-menu-item active" data-target="hero"><span class="num">01</span>Profile</button>
+    <button class="mobile-menu-item" data-target="experience"><span class="num">02</span>Experience</button>
+    <button class="mobile-menu-item" data-target="skills"><span class="num">03</span>Skills</button>
+    <button class="mobile-menu-item" data-target="education"><span class="num">04</span>Education</button>
+    <button class="mobile-menu-item" data-target="references"><span class="num">05</span>References</button>
+    <button class="mobile-menu-item" data-target="contact"><span class="num">06</span>Contact</button>
+  </div>
+</div>
+
+<div class="sheet">
+
+  <!-- HERO -->
+  <section id="hero" style="margin-bottom:96px;">
+    <div class="hero-doc-head reveal">
+      <span>FILE NO. <strong>LSL–2026</strong></span>
+      <span class="tag-open">● STATUS: OPEN TO OPPORTUNITIES</span>
+      <span>ISSUED: CEBU CITY, PH</span>
+    </div>
+
+    <div class="hero-top reveal">
+      <div class="photo-frame">
+        <div class="photo-clip"></div>
+        <img src="syrelprofile.png" alt="Lady Syrel Lagarbe" />
+      </div>
+      <div class="hero-text-block">
+        <h1 class="hero-name">Lady Syrel<br>Lagarbe</h1>
+        <div class="hero-role">Administrative Professional</div>
+        <p class="hero-summary">
+          Results-driven administrative professional with experience in administration,
+          accounting support, front desk operations, data entry, and customer service.
+          Skilled in managing financial records, invoice processing, documentation,
+          and office administration while maintaining accuracy and efficiency.
+          Proactive and detail-oriented, I work well in both remote and on-site
+          environments and bring strong organizational, communication, and
+          problem-solving skills.
+        </p>
+      </div>
+    </div>
+
+    <div class="hero-bottom">
+      <div class="stat-row reveal">
+        <div class="stat">
+          <div class="num" data-count="3" data-suffix="+">0</div>
+          <div class="label">Years in admin &amp; accounts</div>
+        </div>
+        <div class="stat">
+          <div class="num" data-count="4">0</div>
+          <div class="label">Roles held across two countries</div>
+        </div>
+        <div class="stat">
+          <div class="num" data-count="3">0</div>
+          <div class="label">Languages spoken fluently</div>
+        </div>
+      </div>
+      <div class="stamp" id="heroStamp">Verified<br>Professional<br>Record</div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="eyebrow reveal">02 — Experience</div>
+
+    <div class="entry reveal">
+      <div class="entry-date mono">DEC 2025 — APR 2026</div>
+      <div>
+        <div class="entry-role">Front Admin / Executive Assistant <span class="check-stamp">✓</span></div>
+        <div class="entry-company">MediaQuest LLC — Dubai</div>
+        <ul class="entry-list">
+          <li>Managed daily front office operations, ensuring smooth administrative workflows and professional client interactions.</li>
+          <li>Maintained executive calendars, scheduled meetings, appointments, and coordinated travel arrangements.</li>
+          <li>Performed data entry and maintained accurate records in company databases and internal systems.</li>
+          <li>Organized and maintained filing systems, contracts, and confidential documents.</li>
+          <li>Assisted with invoice processing, expense tracking, and financial documentation to support accounting operations.</li>
+          <li>Performed additional administrative and executive support tasks while maintaining professionalism and attention to detail.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="entry reveal">
+      <div class="entry-date mono">AUG 2024 — DEC 2025</div>
+      <div>
+        <div class="entry-role">SUPPORT LOCAL ACCOUNTING AND REPORTING / ADMINISTRATIVE WORKS <span class="check-stamp">✓</span></div>
+        <div class="entry-company">ALSTOM — Cebu, Philippines</div>
+        <ul class="entry-list">
+          <li>Performed invoice and credit note matching.</li>
+          <li>Prepared month-end closing entries such as accruals, reclassifications, and adjustments, and posted them in Glink.</li>
+          <li>Consolidated purchase requests and raised them in Ebuy while following up on urgent deliveries.</li>
+          <li>Processed employee expense claims.</li>
+          <li>Supported the retrieval of invoices and receipts for billing and audit requirements.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="entry reveal">
+      <div class="entry-date mono">MAY 2023 — JUN 2024</div>
+      <div>
+        <div class="entry-role">Accounts Payable Accountant <span class="check-stamp">✓</span></div>
+        <div class="entry-company">ALSTOM — Cebu, Philippines</div>
+        <ul class="entry-list">
+          <li>Invoice processing - reviewed, entered, and tracked vendor and customer invoices to support timely payments.</li>
+          <li>SOA reconciliation - matched internal records with supplier and customer statements to resolve discrepancies.</li>
+          <li>Extension fee processing - recorded extension and late payment fees in the accounting system.</li>
+          <li>Chargeback processing - managed chargeback cases, investigated disputes, and ensured timely resolution.</li>
+          <li>Clearing - matched payments with invoices to maintain accurate ledgers.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="entry reveal">
+      <div class="entry-date mono">SEP 2022 — DEC 2022</div>
+      <div>
+        <div class="entry-role">Administrative Assistant <span class="check-stamp">✓</span></div>
+        <div class="entry-company">The International School of Chouiefat — Dubai</div>
+        <ul class="entry-list">
+          <li>Served as the first point of contact for students, parents, staff, and visitors, consistently delivering friendly and professional service.</li>
+          <li>Managed a high-volume multi-line phone system, directing calls efficiently and taking accurate messages for staff and administrators.</li>
+          <li>Scheduled appointments and maintained the school calendar, coordinating meetings for staff, parents, and external visitors.</li>
+          <li>Handled student attendance records and notified parents or guardians of absences and emergencies in a timely manner.</li>
+          <li>Assisted with daily administrative tasks, including filing, photocopying, data entry, and distributing mail and notices.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="entry reveal">
+      <div class="entry-date mono">DURING FINAL YEAR</div>
+      <div>
+        <div class="entry-role">OFFICE CLERK at Public Affairs and International Relations Office <span class="check-stamp">✓</span></div>
+        <div class="entry-company">University of San Jose Recoletos - Cebu Philippines</div>
+        <ul class="entry-list">
+          <li>Managed office emails, keeping communications organized and ensuring timely responses and follow-up.</li>
+          <li>Processed employee reimbursement requests, verified expenses, and ensured compliance with company policies.</li>
+          <li>Recorded and organized bookkeeping receipts for accurate financial documentation and easy audit retrieval.</li>
+          <li>Managed legal documents for exchange student programs, ensuring compliance with immigration laws and maintaining accurate student records for visa applications and other requirements.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="eyebrow reveal">03 — Skills</div>
+    <div class="skills-grid">
+      <div class="skill-row reveal"><div class="skill-box"></div><div class="skill-name">SAP &amp; INSPIRE</div></div>
+      <div class="skill-row reveal"><div class="skill-box"></div><div class="skill-name">Attention to Detail</div></div>
+      <div class="skill-row reveal"><div class="skill-box"></div><div class="skill-name">Time Management</div></div>
+      <div class="skill-row reveal"><div class="skill-box"></div><div class="skill-name">Organizational Skills</div></div>
+      <div class="skill-row reveal"><div class="skill-box"></div><div class="skill-name">Technology Proficiency</div></div>
+      <div class="skill-row reveal"><div class="skill-box"></div><div class="skill-name">Adaptability</div></div>
+      <div class="skill-row reveal"><div class="skill-box"></div><div class="skill-name">Professionalism</div></div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="eyebrow reveal">04 — Education</div>
+    <div class="two-col">
+      <div class="card reveal">
+        <h3>Bachelor of Science in Business Administration</h3>
+        <div class="sub">Major in Financial Management</div>
+        <div class="meta">University of San Jose - Recoletos · May 2018 - December 2022</div>
+      </div>
+      <div class="card reveal">
+        <h3>Languages</h3>
+        <div class="lang-tags">
+          <span class="lang-tag">English</span>
+          <span class="lang-tag">Filipino</span>
+          <span class="lang-tag">Cebuano</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REFERENCES -->
+  <section id="references">
+    <div class="eyebrow reveal">05 — References</div>
+    <div class="ref-grid">
+      <div class="ref-card reveal">
+        <h3>Betche Ello - Banaag</h3>
+        <div class="role">Deputy Assistant</div>
+        <div class="org">The International School of Chouiefat — Dubai</div>
+        <div class="org">+971 52 800 0912</div>
+      </div>
+      <div class="ref-card reveal">
+        <h3>Arlon Senedo</h3>
+        <div class="role">Accounts Payable Manager</div>
+        <div class="org">ALSTOM — Cebu, Philippines</div>
+        <div class="org">+63 998 985 2327</div>
+      </div>
+      <div class="ref-card reveal">
+        <h3>Lorraine Mitzi Ambrad</h3>
+        <div class="role">Writer / Communication Officer</div>
+        <div class="org">University of San Jose - Recoletos</div>
+        <div class="org">Cebu, Philippines</div>
+        <div class="org">+63 917 599 4433</div>
+      </div>
+      <div class="ref-card reveal">
+        <h3>Trixie Hena Abando</h3>
+        <div class="role">Production Associate</div>
+        <div class="org">MediaQuest LLC — Dubai</div>
+        <div class="org">+971 54 536 9989</div>
+      </div>
+    </div>
+    <p class="ref-note reveal">Full contact details available on request.</p>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="eyebrow reveal">06 — Contact</div>
+    <div class="contact-wrap">
+      <div class="contact-links reveal">
+        <a class="contact-link" href="mailto:ladysyrellagarbe@gmail.com">ladysyrellagarbe@gmail.com</a>
+        <a class="contact-link" href="tel:+639498737976">+63 949 873 7976</a>
+        <span class="contact-link" style="border:none;">City of Naga, Cebu, Philippines</span>
+      </div>
+      <div class="stamp" id="footerStamp">Approved<br>For<br>Hire</div>
+    </div>
+  </section>
+
+  <footer>© 2026 LADY SYREL LAGARBE — FILE CLOSED, PENDING YOUR REPLY</footer>
+</div>
+
+<script>
+  // ---------- scroll reveal ----------
+  const revealEls = document.querySelectorAll('.reveal, .entry, .skill-row, .stamp');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach((entry, i)=>{
+      if(entry.isIntersecting){
+        setTimeout(()=> entry.target.classList.add('in-view'), i * 40);
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // hero stamp reveals immediately on load
+  window.addEventListener('load', ()=>{
+    setTimeout(()=> document.getElementById('heroStamp').classList.add('in-view'), 500);
+  });
+
+  // ---------- count up ----------
+  const counters = document.querySelectorAll('[data-count]');
+  const countIo = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        const el = entry.target;
+        const target = parseInt(el.dataset.count, 10);
+        const suffix = el.dataset.suffix || '';
+        const duration = 900;
+        const start = performance.now();
+        function tick(now){
+          const p = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(eased * target) + suffix;
+          if(p < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+        countIo.unobserve(el);
+      }
+    });
+  }, { threshold: 0.4 });
+  counters.forEach(el => countIo.observe(el));
+
+  // ---------- rail scroll spy + sliding indicator ----------
+  const tabs = Array.from(document.querySelectorAll('.rail-tab'));
+  const mobileTabs = Array.from(document.querySelectorAll('.mobile-menu-item'));
+  const indicator = document.getElementById('railIndicator');
+  const sections = tabs.map(t => document.getElementById(t.dataset.target));
+
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const mobileMenuBackdrop = document.getElementById('mobileMenuBackdrop');
+
+  // Flag: when true, the scroll-spy observer is suppressed so click-
+  // activated state isn't overridden mid-scroll.
+  let programmaticScroll = false;
+  let programmaticScrollTimer = null;
+
+  function isMobile(){ return window.innerWidth <= 880; }
+
+  function openMenu(){
+    hamburger.classList.add('open');
+    mobileMenu.classList.add('open');
+    mobileMenuBackdrop.classList.add('open');
+    hamburger.setAttribute('aria-expanded', 'true');
+  }
+  function closeMenu(){
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+    mobileMenuBackdrop.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', 'false');
+  }
+  hamburger.addEventListener('click', ()=>{
+    mobileMenu.classList.contains('open') ? closeMenu() : openMenu();
+  });
+  mobileMenuBackdrop.addEventListener('click', closeMenu);
+
+  // The tab height (34px) + gap (2px) = 36px per step
+  const TAB_STEP = 36;
+
+  function moveIndicator(idx){
+    if(isMobile()) return;
+    indicator.style.transform = `translateY(${idx * TAB_STEP}px)`;
+  }
+
+  let currentIdx = 0;
+
+  function setActive(idx){
+    if(idx === currentIdx && tabs[idx].classList.contains('active')) return;
+    currentIdx = idx;
+    tabs.forEach(t => t.classList.remove('active'));
+    mobileTabs.forEach(t => t.classList.remove('active'));
+    tabs[idx].classList.add('active');
+    if(mobileTabs[idx]) mobileTabs[idx].classList.add('active');
+    moveIndicator(idx);
+  }
+
+  function scrollToSection(section){
+    if(!section) return;
+    // Fixed offset: 100px on desktop gives a balanced view with
+    // the section heading sitting comfortably below the top.
+    const offset = isMobile() ? 78 : 100;
+    const top = section.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top, behavior: 'smooth' });
+  }
+
+  // Desktop rail tabs — set active IMMEDIATELY on click, then scroll
+  tabs.forEach((tab, idx) => {
+    tab.addEventListener('click', ()=>{
+      setActive(idx);
+      programmaticScroll = true;
+      clearTimeout(programmaticScrollTimer);
+      scrollToSection(sections[idx]);
+      programmaticScrollTimer = setTimeout(()=>{
+        programmaticScroll = false;
+      }, 900);
+    });
+  });
+
+  // Mobile menu tabs — same instant-active logic
+  mobileTabs.forEach((tab, idx) => {
+    tab.addEventListener('click', ()=>{
+      setActive(idx);
+      closeMenu();
+      programmaticScroll = true;
+      clearTimeout(programmaticScrollTimer);
+      setTimeout(()=> scrollToSection(sections[idx]), 150);
+      programmaticScrollTimer = setTimeout(()=>{
+        programmaticScroll = false;
+      }, 1100);
+    });
+  });
+
+  // Scroll-spy: uses scroll position to find which section is
+  // currently in view. Much more reliable than IntersectionObserver
+  // because it checks all sections on every scroll frame.
+  function onScroll(){
+    if(programmaticScroll) return;
+    // Detection line: 25% down the viewport
+    const detectLine = window.scrollY + window.innerHeight * 0.25;
+    let activeIdx = 0;
+    for(let i = sections.length - 1; i >= 0; i--){
+      if(sections[i] && sections[i].offsetTop <= detectLine){
+        activeIdx = i;
+        break;
+      }
+    }
+    setActive(activeIdx);
+  }
+  let scrollTick = false;
+  window.addEventListener('scroll', ()=>{
+    if(!scrollTick){
+      scrollTick = true;
+      requestAnimationFrame(()=>{
+        onScroll();
+        scrollTick = false;
+      });
+    }
+  }, { passive: true });
+
+  window.addEventListener('resize', ()=>{
+    moveIndicator(currentIdx);
+    if(!isMobile()) closeMenu();
+  });
+
+  window.addEventListener('load', ()=>{
+    moveIndicator(0);
+    onScroll(); // set correct initial active tab
+  });
+
+  window.addEventListener('keydown', (e)=>{
+    if(e.key === 'Escape') closeMenu();
+  });
+</script>
+
+</body>
+</html>
